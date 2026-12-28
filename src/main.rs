@@ -1,10 +1,12 @@
 mod executor;
 mod job;
+mod manager;
 
 use crate::job::JobStatus;
-use std::env; // use - import types or funcs into scope
+use crate::manager::JobManager;
 use std::process::ExitCode;
 use std::time::{SystemTime, UNIX_EPOCH};
+use std::{env, result}; // use - import types or funcs into scope
 
 fn main() -> ExitCode {
     // main - entry point
@@ -29,8 +31,11 @@ fn main() -> ExitCode {
 
     println!("Job {}: {:?}", id, JobStatus::Pending);
 
-    match executor::run_job(script, id) {
-        Ok(result) => {
+    let mut job_manager: JobManager = JobManager::new();
+
+    match job_manager.submit(script, id) {
+        Ok(()) => {
+            let result = job_manager.get(id).unwrap();
             println!("\n--- JOB RESULT ---");
             println!("Job ID: {}", result.id);
             println!("Status: {:?}", result.status);

@@ -1,5 +1,6 @@
 use std::time::Duration;
 
+#[derive(Debug)]
 pub struct JobResult {
     pub id: u128,
     pub stdout: String,
