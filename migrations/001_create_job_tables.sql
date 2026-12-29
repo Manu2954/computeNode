@@ -10,3 +10,17 @@ CREATE TABLE jobs (
     last_changed_at BIGINT NOT NULL,
     current_attempt INTEGER NOT NULL DEFAULT 0
 );
+
+CREATE TABLE job_executions (
+    job_execution_id UUID PRIMARY KEY,
+    job_id UUID NOT NULL REFERENCES jobs(job_id),
+    attempt_num INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    start_timestamp TIMESTAMPTZ,
+    end_timestamp TIMESTAMPTZ,
+    duration_ms BIGINT,
+    exit_code INTEGER,
+    stdout TEXT,
+    stderr TEXT,
+    failure_reason TEXT
+);
