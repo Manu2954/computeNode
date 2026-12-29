@@ -4,9 +4,9 @@ mod manager;
 
 use crate::job::JobStatus;
 use crate::manager::JobManager;
+use std::env;
 use std::process::ExitCode;
-use std::time::{SystemTime, UNIX_EPOCH};
-use std::{env, result}; // use - import types or funcs into scope
+use std::time::{SystemTime, UNIX_EPOCH}; // use - import types or funcs into scope
 
 fn main() -> ExitCode {
     // main - entry point
