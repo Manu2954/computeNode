@@ -1,8 +1,9 @@
 use std::time::Duration;
+use uuid::Uuid;
 
 #[derive(Debug)]
 pub struct Job {
-    pub job_id: u128,
+    pub job_id: Uuid,
     pub runtime: String,
     pub script_path: String,
     pub cpu_limit: u128,
@@ -16,7 +17,7 @@ pub struct Job {
 
 #[derive(Debug)]
 pub struct JobExecution {
-    pub job_execution_id: u128,
+    pub job_execution_id: Uuid,
     pub job_id: u128,
     pub attempt_num: i32,
     pub status: JobStatus,

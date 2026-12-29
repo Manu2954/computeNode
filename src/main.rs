@@ -1,5 +1,6 @@
 mod executor;
 mod job;
+mod job_store;
 mod manager;
 
 use crate::job::JobStatus;
@@ -39,7 +40,7 @@ fn main() -> ExitCode {
             println!("\n--- JOB RESULT ---");
             println!("Job ID: {}", result.id);
             println!("Status: {:?}", result.status);
-            println!("Duration: {} ms", result.duration_ms.as_millis());
+            println!("Duration: {} ms", result.duration.as_millis());
             println!("Exit Code: {:?}", result.exit_code);
 
             println!("\n--- STDOUT ---");

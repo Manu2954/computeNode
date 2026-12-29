@@ -29,7 +29,7 @@ pub fn run_job(script: &str, id: u128) -> Result<JobResult, io::Error> {
         stderr: String::from_utf8_lossy(&output.stderr).to_string(),
         status: status,
         exit_code: output.status.code(),
-        duration_ms: dur_ms,
+        duration: dur_ms,
     };
 
     Ok(result)
