@@ -6,9 +6,9 @@ pub struct Job {
     pub job_id: Uuid,
     pub runtime: String,
     pub script_path: String,
-    pub cpu_limit: u128,
-    pub memory_limit: u128,
-    pub timeout: u128,
+    pub cpu_limit: i64,
+    pub memory_limit: i64,
+    pub timeout: i64,
     pub is_retry_safe: bool,
     pub created_at: i64,
     pub last_changed_at: i64,
@@ -18,7 +18,7 @@ pub struct Job {
 #[derive(Debug)]
 pub struct JobExecution {
     pub job_execution_id: Uuid,
-    pub job_id: u128,
+    pub job_id: Uuid,
     pub attempt_num: i32,
     pub status: JobStatus,
     pub start_timestamp: Option<i64>,
