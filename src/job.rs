@@ -1,7 +1,7 @@
 use std::time::Duration;
 use uuid::Uuid;
 
-#[derive(Debug)]
+#[derive(Debug, sqlx::FromRow)]
 pub struct Job {
     pub job_id: Uuid,
     pub runtime: String,
@@ -15,7 +15,7 @@ pub struct Job {
     pub current_attempt: i32,
 }
 
-#[derive(Debug)]
+#[derive(Debug, sqlx::FromRow)]
 pub struct JobExecution {
     pub job_execution_id: Uuid,
     pub job_id: Uuid,
@@ -46,4 +46,15 @@ pub enum JobStatus {
     Running,
     Completed,
     Failed,
+}
+
+impl JobStatus {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            JobStatus::Pending => "pending",
+            JobStatus::Running => "running",
+            JobStatus::Completed => "completed",
+            JobStatus::Failed => "failed",
+        }
+    }
 }
